@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+<title>Erebor</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<!-- giriş: kasa oluştur / aç -->
+<div id="auth" class="auth" hidden>
+  <div class="auth-hero" aria-hidden="true"><img src="bg.jpg" alt=""><span class="auth-glow"></span></div>
+  <form class="auth-card" id="authForm" autocomplete="off">
+    <h1 class="auth-brand">Erebor</h1>
+    <div id="authCreate" hidden>
+      <p class="auth-text">Henüz bir kasa yok. Ana parolanı belirle; bütün kayıtlar bununla şifrelenir.</p>
+      <input type="password" id="pw1" placeholder="Ana parola (en az 8 karakter)">
+      <input type="password" id="pw2" placeholder="Ana parola tekrar">
+      <p class="auth-warn">Ana parolayı unutursan kurtarma yolu yok.</p>
+    </div>
+    <div id="authUnlock" hidden>
+      <input type="password" id="pw" placeholder="Ana parola">
+    </div>
+    <div class="auth-err" id="authErr"></div>
+    <button class="btn pri wide" id="authBtn" type="submit">Aç</button>
+    <div class="auth-file" id="authFile"><button type="button" class="link" id="chooseFile">Var olan .kdbx dosyasını aç</button></div>
+  </form>
+</div>
+
+<!-- ana ekran -->
+<div id="app" class="app" hidden>
+  <div class="top">
+    <div class="brand"><img src="logo.png" alt="" class="brand-logo">Erebor</div>
+    <label class="search"><span class="muted">⌕</span><input id="q" placeholder="Ara: proje, sunucu, kullanıcı, IP…" autocomplete="off" spellcheck="false"><span class="kbd">Ctrl K</span></label>
+    <div class="sp"></div>
+    <button class="btn" id="btnGen">Parola üret</button>
+    <button class="btn" id="btnImport">İçe aktar</button>
+    <button class="btn pri" id="btnNew">+ Yeni kayıt</button>
+    <button class="btn" id="btnTheme" title="Tema">Tema</button>
+    <button class="btn" id="btnLock" title="Kilitle (Ctrl L)">Kilitle</button>
+  </div>
+  <div class="main">
+    <aside class="side" id="side"></aside>
+    <section class="list">
+      <div class="lhead"><div class="lrow"><h2 id="ltitle"></h2><span class="sp"></span><span id="lact"></span></div><div class="chips" id="chips"></div></div>
+      <div class="items" id="items" tabindex="0"></div>
+    </section>
+    <section class="det" id="det"></section>
+  </div>
+</div>
+
+<!-- pencereler -->
+<div class="modal-bg" id="modalBg" hidden><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>

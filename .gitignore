@@ -1,0 +1,14 @@
+bin/
+obj/
+publish/
+release/
+.vs/
+*.user
+
+# design drafts contain real host names; never commit
+tasarim/
+
+# vaults, backups and exports must never end up in the repo
+*.kdbx
+*.kdbx.yedek
+bitwarden_export*.json
